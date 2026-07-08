@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bek Code | Мастери Программасозӣ</title>
+    <style>
+        /* Назорати умумии саҳифа */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            background-color: #050508;
+            color: white;
+        }
+
+        /* Заминаи ҳаракаткунандаи 4K */
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* Контенти асосӣ дар болои замина */
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        /* Аниматсияи пайдоиши блоки асосӣ */
+        .profile-card {
+            background: rgba(10, 10, 25, 0.75);
+            border: 2px solid #00f7ff;
+            box-shadow: 0 0 30px rgba(0, 247, 255, 0.2);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 650px;
+            backdrop-filter: blur(15px);
+            animation: cardFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Тарифи Шумо (Матнҳо) */
+        h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #fff;
+            text-shadow: 0 0 15px rgba(0, 247, 255, 0.6);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            color: #00f7ff;
+            font-weight: bold;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #ddd;
+            margin-bottom: 30px;
+        }
+
+        /* Блоки Хизматрасониҳо (Ки ҳаракат мекунанд) */
+        .skills {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .skill-tag {
+            background: rgba(0, 247, 255, 0.1);
+            border: 1px solid #00f7ff;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 5px rgba(0,247,255,0.2); }
+            100% { transform: scale(1.05); box-shadow: 0 0 15px rgba(0,247,255,0.5); }
+        }
+
+        /* Тугмаи ЗАКАЗ (Пайваст ба Ватсап) */
+        .order-btn {
+            display: inline-block;
+            padding: 18px 45px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #050508;
+            background: #00f7ff;
+            text-decoration: none;
+            border-radius: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            box-shadow: 0 0 25px #00f7ff;
+            transition: 0.3s ease;
+            animation: btnShake 4s infinite;
+        }
+
+        .order-btn:hover {
+            background: #fff;
+            color: #00f7ff;
+            box-shadow: 0 0 40px #fff;
+            transform: scale(1.1);
+        }
+
+        /* Аниматсияи ларзиши тугма барои ҷалби диққат */
+        @keyframes btnShake {
+            0%, 90%, 100% { transform: rotate(0); }
+            92% { transform: rotate(-3deg) scale(1.05); }
+            94% { transform: rotate(3deg) scale(1.05); }
+            96% { transform: rotate(-3deg) scale(1.05); }
+            98% { transform: rotate(3deg) scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="container">
+        <div class="profile-card">
+            <h1>DILSHOD CODE</h1>
+            <div class="subtitle">Мастери Код ва Кибернетика</div>
+            
+            <p>
+                Оё мехоҳед соҳиби сайтҳои муосири 4K, бозиҳои ҷолиби веб ё ботҳои касбии Телеграм шавед? 
+                Ман ҳамаи ғояҳои шуморо ба коди зинда ва пурқувват табдил медиҳам! Сифати олӣ, суръати тез ва дизайнҳои сеҳрнок маҳз дар ин ҷост.
+            </p>
+
+            <div class="skills">
+                <span class="skill-tag" style="animation-delay: 0s;">💻 WEB 3D / 4K</span>
+                <span class="skill-tag" style="animation-delay: 0.3s;">🐍 PYTHON BOTS</span>
+                <span class="skill-tag" style="animation-delay: 0.6s;">🚀 CYBER SECURITY</span>
+            </div>
+
+            <a href="https://wa.me/992973599759?text=Салом!%20Ман%20мехоҳам%20ба%20шумо%20проект%20заказ%20диҳам." target="_blank" class="order-btn">
+                📥 ҲОЗИР ЗАКАЗ КУНЕД
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Коди WebGL / Шейдери 4K барои заминаи ҳаракаткунандаи космикӣ
+        const canvas = document.getElementById('bg-canvas');
+        const gl = canvas.getContext('webgl');
+
+        if (!gl) alert('WebGL дастрас нест');
+
+        function resize() {
+            canvas.width = window.innerWidth * window.devicePixelRatio;
+            canvas.height = window.innerHeight * window.devicePixelRatio;
+            gl.viewport(0, 0, canvas.width, canvas.height);
+        }
+        window.addEventListener('resize', resize);
+
+        const vsSource = `
+            attribute vec2 position;
+            void main() { gl_Position = vec4(position, 0.0, 1.0); }
+        `;
+
+        // Фрагмент Шейдер: Эффекти моеъи неонии ҳаракаткунанда
+        const fsSource = `
+            precision highp float;
+            uniform vec2 u_resolution;
+            uniform float u_time;
+
+            void main() {
+                vec2 p = (gl_FragCoord.xy - 0.5 * u_resolution.xy) / u_resolution.y;
+                float t = u_time * 0.3;
+
+                // Эффекти гирдоби рангҳои неони кобалт ва финӣ
+                for(float i = 1.0; i < 4.0; i++) {
+                    p.x += sin(p.y + t) * 0.3 / i;
+                    p.y += cos(p.x + t) * 0.2 / i;
+                }
+
+                vec3 color = vec3(0.01 / length(p), 0.1 + 0.5 * sin(t), 0.3 + 0.6 * cos(p.x));
+                // Илова кардани дурахши неони Кибернетикӣ
+                color += vec3(0.0, 0.2, 0.4) * (1.0 / (length(p) + 0.4));
+
+                gl_FragColor = vec4(color, 1.0);
+            }
+        `;
+
+        function createShader(gl, type, source) {
+            const shader = gl.createShader(type);
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            return shader;
+        }
+
+        const program = gl.createProgram();
+        gl.attachShader(program, createShader(gl, gl.VERTEX_SHADER, vsSource));
+        gl.attachShader(program, createShader(gl, gl.FRAGMENT_SHADER, fsSource));
+        gl.linkProgram(program);
+        gl.useProgram(program);
+
+        const positionBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+
+        const posLoc = gl.getAttribLocation(program, 'position');
+        gl.enableVertexAttribArray(posLoc);
+        gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+        const resLoc = gl.getUniformLocation(program, 'u_resolution');
+        const timeLoc = gl.getUniformLocation(program, 'u_time');
+
+        resize();
+
+        function render(time) {
+            time *= 0.001;
+            gl.uniform2f(resLoc, canvas.width, canvas.height);
+            gl.uniform1f(timeLoc, time);
+            gl.drawArrays(gl.TRIANGLES, 0, 6);
+            requestAnimationFrame(render);
+        }
+        requestAnimationFrame(render);
+    </script>
+</body>
+</html>
